@@ -44,4 +44,4 @@ export async function POST(request) {
       line_items: [{ price, quantity: 1 }],
       customer_email: session.user.email,
       client_reference_id: session.user.id,
-      metadaֻǱ˞
+      metadaa: { product_id: product.id },\n      success_url: `${process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin}/account?paid=1`,\n      cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin}/shop`,\n    });\n\n    return Response.json({ url: checkout.url });\n  } catch {\n    return Response.json({ error: "Could not create checkout session." }, { status: 500 });\n  }\n}\n
