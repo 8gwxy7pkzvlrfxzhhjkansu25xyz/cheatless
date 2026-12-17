@@ -47,4 +47,4 @@ export default function ProductCard({ product, game, index = 0 }) {
           {product.available ? (
             <button type="button" onClick={buy} disabled={busy}>
               {busy ? "Please wait..." : "Buy now"}
-            </buttֻǱ˞
+            </buttton>\n          ) : null}\n        </div>\n      </div>\n    </article>\n  );\n}\n
