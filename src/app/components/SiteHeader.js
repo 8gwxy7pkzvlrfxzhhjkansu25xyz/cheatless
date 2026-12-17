@@ -44,4 +44,4 @@ export default function SiteHeader() {
           </Link>
         ) : (
           <>
-           ֻǱ˞
+           <Link className="btn btn-small" href="/login">Log in</Link>\n          </>\n        )}\n      </nav>\n    </header>\n  );\n}\n
