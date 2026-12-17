@@ -57,4 +57,4 @@ export default function AccountPage() {
           <Link className="btn" href="/shop">
             Browse the shop
           </Link>
-          <buttonֻǱ˞
+          <button\n          <button className="btn" type="button" onClick={signOut}>Sign out</button>\n        </form>\n        <section>\n          <h3>Purchases</h3>\n          {purchases.length === 0 ? <p>No purchases yet.</p> : purchases.map((purchase) => (\n            <div className="card" key={purchase.id || purchase.stripe_session_id}>\n              <p>{purchase.product_id || "Purchase"}</p>\n            </div>\n          ))}\n        </section>\n      </div>\n    </main>\n  );\n}\n
