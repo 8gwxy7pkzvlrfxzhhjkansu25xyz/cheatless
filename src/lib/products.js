@@ -39,4 +39,4 @@ export const products = [
     id: "memesense-roblox",
     game: "roblox",
     name: "MemeSense",
-    tagline: "A short description of MemeSense for Roblox will go heֻǱ˞
+    tagline: "A short description of MemeSense for Roblox will go here for Roblox will go here.",\n    priceLabel: "Price soon",\n    available: false,\n    priceEnv: "STRIPE_PRICE_MEMESENSE_ROBLOX",\n  },\n];\n
