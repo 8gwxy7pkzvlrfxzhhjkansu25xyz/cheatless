@@ -46,4 +46,4 @@ export async function GET(request) {
     await pool.query(`
       create table if not exists purchases (
         id bigserial primary key,
-        stripe_session_id text unique notֻǱ˞
+        stripe_session_id text unique notnull,\n        user_id text not null,\n        email text,\n        amount_total integer,\n        currency text,\n        created_at timestamptz not null default now()\n      )\n    `);\n    return Response.json({ ok: true });\n  } catch (error) {\n    return Response.json({ error: error?.message || "Setup failed." }, { status: 500 });\n  }\n}\n
