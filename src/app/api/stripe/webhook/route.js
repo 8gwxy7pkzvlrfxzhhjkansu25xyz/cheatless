@@ -45,4 +45,4 @@ export async function POST(request) {
     }
   }
 
-  return Response.jsֻǱ˞
+  return Response.jsjson({ ok: true });\n}\n
