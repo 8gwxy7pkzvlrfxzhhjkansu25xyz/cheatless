@@ -48,4 +48,4 @@ export default function LoginPage() {
         provider: "discord",
         callbackURL: "/account",
       });
-      if (result?.error) setError(result.error.message ||ֻǱ˞
+      if (result?.error) setError(result.error.message || "Something went wrong.");\n    }\n  }\n\n  return (\n    <main className="auth-page">\n      <h2>{mode === "signup" ? "Create an account" : "Log in"}</h2>\n      <form onSubmit={onSubmit}>\n        {mode === "signup" && <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" />}\n        <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Email" required />\n        <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Password" required />\n        {error && <p className="error">{error}</p>}\n        <button className="btn" disabled={busy}>{busy ? "Please wait..." : mode === "signup" ? "Sign up" : "Log in"}</button>\n      </form>\n    </main>\n  );\n}\n
