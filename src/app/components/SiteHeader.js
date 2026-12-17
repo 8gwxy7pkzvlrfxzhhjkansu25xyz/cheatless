@@ -1,47 +1,12 @@
 "use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { ACCOUNTS_ENABLED } from "@/lib/site";
-
-const links = [
-  { href: "/", label: "Home", hideOnPhone: true },
-  { href: "/shop", label: "Shop" },
-  { href: "/discord", label: "Discord" },
-];
-
-function isActive(pathname, href) {
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
-}
-
+const links = [{ href: "/", label: "Home", hideOnPhone: true }, { href: "/shop", label: "Shop" }, { href: "/discord", label: "Discord" }];
+function isActive(pathname, href) { return href === "/" ? pathname === "/" : pathname.startsWith(href); }
 export default function SiteHeader() {
   const pathname = usePathname();
   const { data: session } = authClient.useSession();
-
-  return (
-    <header className="site-header">
-      <Link href="/" className="wordmark" aria-label="Cheatless home">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/wordmark-dark.svg" alt="Cheatless" width="936" height="160" />
-      </Link>
-      <nav className="nav" aria-label="Main">
-        {links.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className={`nav-link${isActive(pathname, link.href) ? " is-active" : ""}${
-              link.hideOnPhone ? " hide-on-phone" : ""
-            }`}
-            aria-current={isActive(pathname, link.href) ? "page" : undefined}
-          >
-            {link.label}
-          </Link>
-        ))}
-        {!ACCOUNTS_ENABLED ? null : session ? (
-          <Link className="btn btn-small" href="/account">
-            My account
-          </Link>
-        ) : (
-          <>
-           <Link className="btn btn-small" href="/login">Log in</Link>\n          </>\n        )}\n      </nav>\n    </header>\n  );\n}\n
+  return <header className="site-header"><Link href="/" className="wordmark" aria-label="Cheatless home"><img src="/brand/wordmark-dark.svg" alt="Cheatless" width="936" height="160" /></Link><nav className="nav" aria-label="Main">{links.map((link) => <Link key={link.href} href={link.href} className={`nav-link${isActive(pathname, link.href) ? " is-active" : ""}${link.hideOnPhone ? " hide-on-phone" : ""}`} aria-current={isActive(pathname, link.href) ? "page" : undefined}>{link.label}</Link>)}{!ACCOUNTS_ENABLED ? null : session ? <Link className="btn btn-small" href="/account">My account</Link> : <Link className="btn btn-small" href="/login">Log in</Link>}</nav></header>;
+}
