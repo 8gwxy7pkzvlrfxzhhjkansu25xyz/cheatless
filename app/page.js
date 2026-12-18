@@ -16,12 +16,25 @@ const steps = [
 ];
 
 const perks = [
-  { title: "Feature title", text: "Placeholder text. Describe one thing that makes your products worth buying." },
-  { title: "Feature title", text: "Placeholder text. Describe how updates and fixes are delivered." },
-  { title: "Feature title", text: "Placeholder text. Describe what support buyers can expect." },
-  { title: "Feature title", text: "Placeholder text. Describe how buyers get set up and started." },
-  { title: "Feature title", text: "Placeholder text. Describe the guides or documentation you offer." },
-  { title: "Feature title", text: "Placeholder text. Describe your community and the Discord server." },
+  { title: "Secure checkout", text: "Payments run through Stripe. Your card details never touch this site." },
+  { title: "Clear pricing", text: "The price is shown on every product, so there are no surprises at checkout." },
+  { title: "One shop, three games", text: "CS2, Roblox and Rust live in one place, each with its own page." },
+  { title: "Help in Discord", text: "Questions go to the Discord server, where you can ask before or after you buy." },
+  { title: "News first in Discord", text: "New products and changes are announced in the Discord server first." },
+  { title: "Simple on purpose", text: "Pick a game, pick a product, pay. No clutter in between." },
+];
+
+const gameInfo = {
+  cs2: "Browse the products available for Counter-Strike 2.",
+  roblox: "Browse the products available for Roblox.",
+  rust: "Browse the products available for Rust.",
+};
+
+const checklist = [
+  "Pick the game you play and open its page.",
+  "Read the product description and check the price.",
+  "Pay with a card through Stripe.",
+  "Join the Discord if you have a question at any point.",
 ];
 
 const faqs = [
@@ -118,7 +131,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section sr">
         <div className="section-head">
           <div>
             <h2>Featured</h2>
@@ -132,7 +145,7 @@ export default function Home() {
           {featured.map((p) => {
             const game = games.find((g) => g.id === p.game);
             return (
-              <Link key={p.id} href={`/shop/${p.game}`} className="feat-card">
+              <Link key={p.id} href={`/shop/${p.game}`} className="feat-card spot">
                 <span className={`feat-art art-${game.art}`} aria-hidden="true">
                   {game.short}
                 </span>
@@ -147,20 +160,51 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section sr">
         <div className="brand-panel">
           <Wordmark className="brand-mark" />
           <p>Choose your game, pick your software and get back to playing.</p>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section sr">
+        <div className="section-head">
+          <div>
+            <h2>Find your game</h2>
+            <p className="sub">Each game has its own page, so you only see what applies to you.</p>
+          </div>
+        </div>
+        <div className="game-rows">
+          {games.map((game) => {
+            const count = products.filter((p) => p.game === game.id).length;
+            return (
+              <Link key={game.id} href={`/shop/${game.id}`} className="game-row spot">
+                <span className={`game-row-art art-${game.art}`} aria-hidden="true">
+                  {game.short}
+                </span>
+                <span className="game-row-body">
+                  <span className="game-row-name">{game.name}</span>
+                  <span className="game-row-text">{gameInfo[game.id]}</span>
+                </span>
+                <span className="game-row-meta">
+                  {count} {count === 1 ? "product" : "products"}
+                </span>
+                <span className="game-row-arrow" aria-hidden="true">
+                  &rarr;
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="section sr">
         <div className="section-head">
           <h2>How it works</h2>
         </div>
         <ol className="steps">
           {steps.map((step, i) => (
-            <li key={step.title} className="step">
+            <li key={step.title} className="step spot">
               <span className="step-num">{i + 1}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
@@ -169,13 +213,13 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className="section">
+      <section className="section sr">
         <div className="section-head">
           <h2>Why Cheatless</h2>
         </div>
         <div className="perk-grid">
           {perks.map((perk, i) => (
-            <div key={i} className="perk">
+            <div key={i} className="perk spot">
               <h3>{perk.title}</h3>
               <p>{perk.text}</p>
             </div>
@@ -183,7 +227,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section sr">
+        <div className="split">
+          <div className="split-copy">
+            <h2>Before you buy</h2>
+            <p>Buying takes a minute. Here is what to expect.</p>
+            <ul className="check-list">
+              {checklist.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="help-card spot">
+            <h3>Need a hand?</h3>
+            <p>The Discord server is the fastest way to get an answer from us.</p>
+            <Link className="btn btn-primary" href="/discord">
+              Open the Discord
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section sr">
         <div className="section-head">
           <h2>Questions</h2>
         </div>
@@ -197,7 +262,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section sr">
         <div className="cta">
           <div>
             <h2>Ready when you are</h2>

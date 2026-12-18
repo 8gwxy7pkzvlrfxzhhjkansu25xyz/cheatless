@@ -3,6 +3,9 @@ import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import Festive from "./components/Festive";
 import PageLoader from "./components/PageLoader";
+import Ambient from "./components/Ambient";
+import RouteProgress from "./components/RouteProgress";
+import ScrollFX from "./components/ScrollFX";
 
 export const metadata = {
   title: "Cheatless",
@@ -21,11 +24,14 @@ export default function RootLayout({ children }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('first-load');setTimeout(function(){document.documentElement.classList.remove('first-load')},3000)",
+              "document.documentElement.classList.add('js','first-load');setTimeout(function(){document.documentElement.classList.remove('first-load')},3000)",
           }}
         />
       </head>
       <body>
+        <Ambient />
+        <RouteProgress />
+        <ScrollFX />
         <PageLoader />
         <Festive />
         <SiteHeader />

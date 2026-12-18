@@ -35,7 +35,7 @@ export default function ProductCard({ product, game, index = 0 }) {
   }
 
   return (
-    <article className="product-card reveal" style={{ "--i": index }}>
+    <article className="product-card spot reveal" style={{ "--i": index }}>
       <div className={`product-art art-${game.art}`} aria-hidden="true">
         <span>{game.short}</span>
       </div>
