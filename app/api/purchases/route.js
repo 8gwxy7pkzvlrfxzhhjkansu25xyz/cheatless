@@ -1,0 +1,26 @@
+import { getAuth } from "@/lib/auth";
+import { getPool } from "@/lib/db";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+// The logged-in user's own purchases.
+export async function GET(request) {
+  const auth = getAuth();
+  const pool = getPool();
+  if (!auth || !pool) {
+    return Response.json({ error: "Not set up yet." }, { status: 503 });
+  }
+
+  const session = await auth.api.getSession({ headers: request.headers });
+  if (!session) {
+    return Response.json({ error: "Please log in first." }, { status: 401 });
+  }
+
+  const { rows } = await pool.query(
+    `select stripe_session_id, amount_total, currency, created_at
+       from purchases where user_id = $1 order by created_at desc`,
+    [session.user.id]
+  );
+  return Response.json({ purchases: rows });
+}

@@ -1,0 +1,15 @@
+import Wordmark from "./Wordmark";
+
+// A short splash that fades out on its own. Pure CSS, so it needs no JavaScript to leave.
+export default function PageLoader() {
+  return (
+    <div className="loader" aria-hidden="true">
+      <div className="loader-inner">
+        <Wordmark className="loader-mark" />
+        <span className="loader-bar">
+          <span />
+        </span>
+      </div>
+    </div>
+  );
+}

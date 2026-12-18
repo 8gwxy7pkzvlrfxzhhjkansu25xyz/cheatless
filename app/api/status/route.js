@@ -1,0 +1,9 @@
+import { configStatus } from "@/lib/config";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+// Shows which pieces are set up (true/false only, never the values themselves).
+export async function GET() {
+  return Response.json(configStatus());
+}

@@ -1,0 +1,22 @@
+import { toNextJsHandler } from "better-auth/next-js";
+import { getAuth } from "@/lib/auth";
+import { ACCOUNTS_ENABLED } from "@/lib/site";
+
+export const runtime = "nodejs";
+
+function notReady() {
+  const error = ACCOUNTS_ENABLED ? "Login is not set up yet." : "Accounts are turned off for now.";
+  return Response.json({ error }, { status: 503 });
+}
+
+export async function GET(request) {
+  const auth = ACCOUNTS_ENABLED ? getAuth() : null;
+  if (!auth) return notReady();
+  return toNextJsHandler(auth).GET(request);
+}
+
+export async function POST(request) {
+  const auth = ACCOUNTS_ENABLED ? getAuth() : null;
+  if (!auth) return notReady();
+  return toNextJsHandler(auth).POST(request);
+}

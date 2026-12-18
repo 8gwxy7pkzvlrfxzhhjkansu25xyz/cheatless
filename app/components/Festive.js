@@ -1,0 +1,29 @@
+// A few slow snowflakes. Positions come from simple arithmetic so server and browser match.
+const flakes = Array.from({ length: 22 }, (_, i) => ({
+  left: (i * 37) % 100,
+  size: 2 + ((i * 5) % 4),
+  duration: 14 + ((i * 7) % 12),
+  delay: -((i * 3) % 17),
+  drift: ((i * 11) % 60) - 30,
+}));
+
+export default function Festive() {
+  return (
+    <div className="festive" aria-hidden="true">
+      {flakes.map((f, i) => (
+        <span
+          key={i}
+          className="flake"
+          style={{
+            left: `${f.left}%`,
+            width: f.size,
+            height: f.size,
+            animationDuration: `${f.duration}s`,
+            animationDelay: `${f.delay}s`,
+            "--drift": `${f.drift}px`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}

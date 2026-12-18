@@ -1,0 +1,9 @@
+import { redirect } from "next/navigation";
+import { ACCOUNTS_ENABLED } from "@/lib/site";
+
+export const metadata = { title: "My account | Cheatless" };
+
+export default function AccountLayout({ children }) {
+  if (!ACCOUNTS_ENABLED) redirect("/");
+  return <div className="page-center">{children}</div>;
+}
