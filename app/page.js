@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Wordmark from "./components/Wordmark";
-import { games, products } from "@/lib/products";
+import { games, products, gameStatus } from "@/lib/products";
 import { ACCOUNTS_ENABLED, DISCORD_INVITE_URL } from "@/lib/site";
 
 const trust = [
@@ -25,9 +25,9 @@ const perks = [
 ];
 
 const gameInfo = {
-  cs2: "Browse the products available for Counter-Strike 2.",
-  roblox: "Browse the products available for Roblox.",
-  rust: "Browse the products available for Rust.",
+  cs2: "Counter-Strike 2 products are coming soon.",
+  roblox: "Roblox products are coming soon.",
+  rust: "Rust products are coming soon.",
 };
 
 const checklist = [
@@ -39,7 +39,7 @@ const checklist = [
 
 const faqs = [
   { q: "How do I buy a product?", a: "Open the shop, choose your game and pick a product. Checkout is handled by Stripe." },
-  { q: "When can I start buying?", a: "Placeholder answer. Tell people when products go on sale, and watch the Discord for the announcement." },
+  { q: "When can I start buying?", a: "Products are coming soon. Join the Discord to hear first when they go on sale." },
   { q: "How do I get help?", a: "Join the Discord server and ask in the support channel. Placeholder answer: replace with your real support details." },
   { q: "What payment methods can I use?", a: "Placeholder answer. List the payment methods you turn on in Stripe." },
 ];
@@ -106,7 +106,6 @@ export default function Home() {
         </p>
         <div className="jump-grid">
           {games.map((game, i) => {
-            const count = products.filter((p) => p.game === game.id).length;
             return (
               <Link
                 key={game.id}
@@ -116,7 +115,7 @@ export default function Home() {
               >
                 <span className="jump-name">{game.name}</span>
                 <span className="jump-meta">
-                  {count} {count === 1 ? "product" : "products"}
+                  {gameStatus(game.id)}
                 </span>
               </Link>
             );
@@ -131,6 +130,7 @@ export default function Home() {
         </div>
       </section>
 
+      {featured.length > 0 && (
       <section className="section sr">
         <div className="section-head">
           <div>
@@ -159,6 +159,7 @@ export default function Home() {
           })}
         </div>
       </section>
+      )}
 
       <section className="section sr">
         <div className="brand-panel">
@@ -176,7 +177,6 @@ export default function Home() {
         </div>
         <div className="game-rows">
           {games.map((game) => {
-            const count = products.filter((p) => p.game === game.id).length;
             return (
               <Link key={game.id} href={`/shop/${game.id}`} className="game-row spot">
                 <span className={`game-row-art art-${game.art}`} aria-hidden="true">
@@ -187,7 +187,7 @@ export default function Home() {
                   <span className="game-row-text">{gameInfo[game.id]}</span>
                 </span>
                 <span className="game-row-meta">
-                  {count} {count === 1 ? "product" : "products"}
+                  {gameStatus(game.id)}
                 </span>
                 <span className="game-row-arrow" aria-hidden="true">
                   &rarr;

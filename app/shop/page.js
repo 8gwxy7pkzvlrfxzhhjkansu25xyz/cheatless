@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { games, products } from "@/lib/products";
+import { games, gameStatus } from "@/lib/products";
 
 export const metadata = {
   title: "Shop | Cheatless",
@@ -12,12 +12,11 @@ export default function ShopPage() {
       <section className="section page-section">
         <div className="page-head page-head-center reveal" style={{ "--i": 0 }}>
           <h1>Browse categories</h1>
-          <p>Select a game to see the products available for it.</p>
+          <p>Pick a game. Products are coming soon.</p>
         </div>
 
         <div className="cat-grid">
           {games.map((game, i) => {
-            const count = products.filter((p) => p.game === game.id).length;
             return (
               <Link
                 key={game.id}
@@ -31,7 +30,7 @@ export default function ShopPage() {
                 <span className="cat-info">
                   <span className="cat-name">{game.name}</span>
                   <span className="cat-meta">
-                    {count} {count === 1 ? "product" : "products"}
+                    {gameStatus(game.id)}
                   </span>
                 </span>
                 <span className="cat-arrow" aria-hidden="true">
