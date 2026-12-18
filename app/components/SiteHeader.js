@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import { ACCOUNTS_ENABLED } from "@/lib/site";
+import { ACCOUNTS_ENABLED, DISCORD_INVITE_URL } from "@/lib/site";
 
 const links = [
   { href: "/", label: "Home", hideOnPhone: true },
   { href: "/shop", label: "Shop" },
-  { href: "/discord", label: "Discord" },
+  { href: DISCORD_INVITE_URL, label: "Discord", external: true },
 ];
 
 function isActive(pathname, href) {
@@ -26,7 +26,12 @@ export default function SiteHeader() {
         <img src="/brand/wordmark-dark.svg" alt="Cheatless" width="936" height="160" />
       </Link>
       <nav className="nav" aria-label="Main">
-        {links.map((link) => (
+        {links.map((link) =>
+          link.external ? (
+            <a key={link.href} href={link.href} className="nav-link" target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          ) : (
           <Link
             key={link.href}
             href={link.href}
@@ -37,7 +42,8 @@ export default function SiteHeader() {
           >
             {link.label}
           </Link>
-        ))}
+          )
+        )}
         {!ACCOUNTS_ENABLED ? null : session ? (
           <Link className="btn btn-small" href="/account">
             My account

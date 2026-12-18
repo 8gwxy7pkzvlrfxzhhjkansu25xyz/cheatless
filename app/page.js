@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Wordmark from "./components/Wordmark";
 import { games, products } from "@/lib/products";
-import { ACCOUNTS_ENABLED } from "@/lib/site";
+import { ACCOUNTS_ENABLED, DISCORD_INVITE_URL } from "@/lib/site";
 
 const trust = [
   { label: "Secure checkout with Stripe", icon: "lock" },
@@ -86,9 +86,9 @@ export default function Home() {
           <Link className="btn btn-primary" href="/shop">
             Browse the shop <span aria-hidden="true">&rarr;</span>
           </Link>
-          <Link className="btn btn-ghost" href="/discord">
+          <a className="btn btn-ghost" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
             Join the Discord
-          </Link>
+          </a>
         </div>
         <ul className="trust reveal" style={{ "--i": 4 }}>
           {trust.map((t) => (
@@ -241,9 +241,9 @@ export default function Home() {
           <div className="help-card spot">
             <h3>Need a hand?</h3>
             <p>The Discord server is the fastest way to get an answer from us.</p>
-            <Link className="btn btn-primary" href="/discord">
+            <a className="btn btn-primary" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
               Open the Discord
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -274,9 +274,9 @@ export default function Home() {
                 Create account
               </Link>
             )}
-            <Link className={ACCOUNTS_ENABLED ? "btn btn-ghost" : "btn btn-primary"} href="/discord">
+            <a className={ACCOUNTS_ENABLED ? "btn btn-ghost" : "btn btn-primary"} href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
               Join the Discord
-            </Link>
+            </a>
           </div>
         </div>
       </section>
