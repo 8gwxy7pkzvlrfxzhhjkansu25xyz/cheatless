@@ -1,7 +1,7 @@
 import { DISCORD_INVITE_URL } from "@/lib/site";
 
 export const metadata = {
-  title: "Discord | Cheatless",
+  title: "Discord | Official Cheatless Server",
   description: "Join the Cheatless Discord server.",
 };
 
@@ -27,8 +27,7 @@ export default function DiscordPage() {
               Join the server
             </a>
           ) : (
-            <button type="button" className="secondary" disabled>
-              Invite link coming soon
+            <button type="button" className="secondary" disabled
             </button>
           )}
         </div>
