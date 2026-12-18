@@ -27,7 +27,8 @@ export default function DiscordPage() {
               Join the server
             </a>
           ) : (
-            <button type="button" className="secondary" disabled
+            <button type="button" className="secondary" disabled>
+              Invite link coming soon
             </button>
           )}
         </div>
